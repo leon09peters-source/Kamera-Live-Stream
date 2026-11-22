@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- ===================== Kamera ===================== -->
+        <TextView
+            style="@style/SectionTitle"
+            android:layout_marginTop="0dp"
+            android:text="Kamera" />
+
+        <TextView
+            style="@style/FieldLabel"
+            android:text="IP-Adresse der Kamera" />
+
+        <EditText
+            android:id="@+id/edit_host"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="z. B. 192.168.178.50"
+            android:inputType="text|textNoSuggestions"
+            android:singleLine="true" />
+
+        <TextView
+            style="@style/HelpText"
+            android:text="Steht in der Reolink-App in den Geräteinfos bzw. Netzwerk-Einstellungen der Kamera. Am besten im Router eine feste IP für die Kamera vergeben." />
+
+        <TextView
+            style="@style/FieldLabel"
+            android:text="Benutzername" />
+
+        <EditText
+            android:id="@+id/edit_user"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="text|textNoSuggestions"
+            android:singleLine="true" />
+
+        <TextView
+            style="@style/FieldLabel"
+            android:text="Passwort" />
+
+        <EditText
+            android:id="@+id/edit_password"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textPassword"
+            android:singleLine="true" />
+
+        <TextView
+            style="@style/HelpText"
+            android:text="Das Kamera-Passwort aus der Reolink-App. Sonderzeichen im Passwort können bei RTSP Probleme machen." />
+
+        <TextView
+            style="@style/FieldLabel"
+            android:text="Bildqualität" />
+
+        <RadioGroup
+            android:id="@+id/group_stream"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/radio_main"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Hauptstream – volle Auflösung" />
+
+            <RadioButton
+                android:id="@+id/radio_sub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Substream – geringe Auflösung, läuft auf jedem Tablet" />
+
+            <RadioButton
+                android:id="@+id/radio_ext"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ausgewogen – gibt es nicht bei allen Kameras" />
+        </RadioGroup>
+
+        <TextView
+            style="@style/HelpText"
+            android:text="Bleibt das Bild schwarz oder ruckelt es, den Substream wählen." />
+
+        <TextView
+            style="@style/FieldLabel"
+            android:text="RTSP-Port" />
+
+        <EditText
+            android:id="@+id/edit_port"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:singleLine="true" />
+
+        <TextView
+            style="@style/FieldLabel"
+            android:text="Eigene RTSP-Adresse (optional)" />
+
+        <EditText
+            android:id="@+id/edit_custom_url"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="leer lassen = automatisch"
+            android:inputType="textUri"
+            android:singleLine="true" />
+
+        <TextView
+            style="@style/HelpText"
+            android:text="Nur für Spezialfälle. Leer lassen, dann probiert die App die üblichen Reolink-Adressen selbst durch." />
+
+        <!-- ===================== Bildschirm ===================== -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="Bildschirm" />
+
+        <TextView
+            style="@style/FieldLabel"
+            android:text="Abdunkeln nach (Minuten ohne Berührung, 0 = nie)" />
+
+        <EditText
+            android:id="@+id/edit_dim"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:singleLine="true" />
+
+        <TextView
+            style="@style/HelpText"
+            android:text="Im Dunkel-Modus ist der Bildschirm schwarz und auf kleinster Helligkeit. Ein Tipper zeigt sofort das Livebild, weil der Stream im Hintergrund weiterläuft." />
+
+        <Switch
+            android:id="@+id/switch_motion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Bei Bewegung vor der Kamera aufhellen"
+            android:textSize="15sp" />
+
+        <TextView
+            style="@style/HelpText"
+            android:text="Fragt im Dunkel-Modus die Bewegungserkennung der Kamera ab. Dafür muss an der Kamera HTTPS oder HTTP eingeschaltet sein (Netzwerk → Erweitert → Server-Einstellungen)." />
+
+        <TextView
+            style="@style/FieldLabel"
+            android:text="Bild" />
+
+        <RadioGroup
+            android:id="@+id/group_resize"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/radio_fit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ganzes Bild zeigen (mit schwarzen Rändern)" />
+
+            <RadioButton
+                android:id="@+id/radio_zoom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Bildschirm füllen (Ränder werden abgeschnitten)" />
+        </RadioGroup>
+
+        <TextView
+            style="@style/FieldLabel"
+            android:text="Ausrichtung" />
+
+        <RadioGroup
+            android:id="@+id/group_orientation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/radio_landscape"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Querformat" />
+
+            <RadioButton
+                android:id="@+id/radio_portrait"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Hochformat" />
+
+            <RadioButton
+                android:id="@+id/radio_auto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Automatisch drehen" />
+        </RadioGroup>
+
+        <Switch
+            android:id="@+id/switch_audio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Ton der Kamera abspielen"
+            android:textSize="15sp" />
+
+        <!-- ===================== Aufnahmen und Start ===================== -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="Aufnahmen und Start" />
+
+        <TextView
+            style="@style/FieldLabel"
+            android:text="Von der Reolink-App automatisch zurück zum Livebild nach (Minuten, 0 = nie)" />
+
+        <EditText
+            android:id="@+id/edit_return"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:singleLine="true" />
+
+        <Switch
+            android:id="@+id/switch_autostart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Nach einem Neustart automatisch starten"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/text_permission"
+            style="@style/HelpText"
+            android:layout_marginTop="12dp" />
+
+        <Button
+            android:id="@+id/btn_permission"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Berechtigung erteilen"
+            android:textAllCaps="false" />
+
+        <!-- ===================== Speichern ===================== -->
+        <Button
+            android:id="@+id/btn_save"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:minHeight="56dp"
+            android:text="Speichern und Livebild starten"
+            android:textAllCaps="false"
+            android:textSize="18sp" />
+
+        <TextView
+            style="@style/HelpText"
+            android:layout_marginTop="16dp"
+            android:text="Wichtig: In der Reolink-App bei der Kamera RTSP einschalten (Einstellungen → Netzwerk → Erweitert → Server- bzw. Port-Einstellungen). Bei den meisten Kameras ist RTSP ab Werk aus." />
+
+        <TextView
+            android:id="@+id/text_version"
+            style="@style/HelpText"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="24dp" />
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,58 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Bei Builds auf GitHub steigt die Versionsnummer automatisch mit jedem Lauf,
+// damit sich neue APKs einfach über die alte installieren lassen.
+def buildNumber = Integer.parseInt(System.getenv("GITHUB_RUN_NUMBER") ?: "1")
+
+android {
+    namespace 'de.wanddisplay.kamera'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "de.wanddisplay.kamera"
+        minSdk 22
+        targetSdk 34
+        versionCode buildNumber
+        versionName "1.0." + buildNumber
+    }
+
+    signingConfigs {
+        // Fester Schlüssel nur für diese private App, damit Updates
+        // ohne Deinstallieren über die alte Version installiert werden können.
+        kameralive {
+            storeFile file('signing/kameralive.jks')
+            storePassword 'kameralive'
+            keyAlias 'kameralive'
+            keyPassword 'kameralive'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.kameralive
+        }
+        debug {
+            signingConfig signingConfigs.kameralive
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+
+dependencies {
+    def media3 = "1.4.1"
+    implementation "androidx.media3:media3-exoplayer:$media3"
+    implementation "androidx.media3:media3-exoplayer-rtsp:$media3"
+    implementation "androidx.media3:media3-ui:$media3"
+}
