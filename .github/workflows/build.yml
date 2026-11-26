@@ -23,6 +23,10 @@ jobs:
 
       - name: Android SDK einrichten
         uses: android-actions/setup-android@v3
+        with:
+          # Das alte Paket "tools" gibt es in neuen SDK-Versionen nicht mehr.
+          packages: 'platform-tools'
+          log-accepted-android-sdk-licenses: false
 
       - name: Gradle einrichten
         uses: gradle/actions/setup-gradle@v4
