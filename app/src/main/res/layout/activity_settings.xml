@@ -18,7 +18,7 @@
 
         <TextView
             style="@style/FieldLabel"
-            android:text="IP-Adresse der Kamera" />
+            android:text="IP-Adresse der Kamera oder des NVR" />
 
         <EditText
             android:id="@+id/edit_host"
@@ -30,7 +30,22 @@
 
         <TextView
             style="@style/HelpText"
-            android:text="Steht in der Reolink-App in den Geräteinfos bzw. Netzwerk-Einstellungen der Kamera. Am besten im Router eine feste IP für die Kamera vergeben." />
+            android:text="Steht in der Reolink-App in den Geräteinfos bzw. Netzwerkinformationen. Hängt die Kamera an einem Reolink-NVR oder Home Hub, hier dessen IP eintragen. Am besten im Router eine feste IP vergeben." />
+
+        <TextView
+            style="@style/FieldLabel"
+            android:text="Kanal (nur bei Kamera am NVR oder Home Hub)" />
+
+        <EditText
+            android:id="@+id/edit_channel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:singleLine="true" />
+
+        <TextView
+            style="@style/HelpText"
+            android:text="Die Kanalnummer der Kamera am NVR (1, 2, 3 …). Zeigt die App eine andere Kamera, einfach eine andere Nummer probieren. Bei einer direkt verbundenen Kamera 1 lassen." />
 
         <TextView
             style="@style/FieldLabel"
@@ -56,7 +71,7 @@
 
         <TextView
             style="@style/HelpText"
-            android:text="Das Kamera-Passwort aus der Reolink-App. Sonderzeichen im Passwort können bei RTSP Probleme machen." />
+            android:text="Das Passwort aus der Reolink-App. Bei einer Kamera am NVR: Benutzername und Passwort des NVR. Sonderzeichen im Passwort können bei RTSP Probleme machen." />
 
         <TextView
             style="@style/FieldLabel"

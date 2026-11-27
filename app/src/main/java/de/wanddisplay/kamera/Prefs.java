@@ -4,6 +4,8 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.net.Uri;
 
+import java.util.Locale;
+
 /** Alle Einstellungen der App an einer Stelle. */
 final class Prefs {
 
@@ -21,6 +23,7 @@ final class Prefs {
     static final String KEY_RETURN_MINUTES = "return_minutes";
     static final String KEY_AUTOSTART = "autostart";
     static final String KEY_PATH_VARIANT = "path_variant";
+    static final String KEY_CHANNEL = "channel";
 
     static final String STREAM_MAIN = "main";
     static final String STREAM_SUB = "sub";
@@ -37,7 +40,7 @@ final class Prefs {
      * Übliche RTSP-Pfade von Reolink-Kameras. Ist keine eigene Adresse eingetragen,
      * probiert die App sie der Reihe nach und merkt sich den, der funktioniert.
      */
-    private static final String[] PATH_PREFIXES = {"Preview_01_", "h264Preview_01_"};
+    private static final String[] PATH_PREFIXES = {"Preview_", "h264Preview_"};
 
     private final SharedPreferences sp;
 
@@ -60,6 +63,8 @@ final class Prefs {
     int returnMinutes() { return sp.getInt(KEY_RETURN_MINUTES, 10); }
     boolean autostart() { return sp.getBoolean(KEY_AUTOSTART, true); }
     int pathVariant() { return sp.getInt(KEY_PATH_VARIANT, 0); }
+    /** Kanal der Kamera am NVR/Home Hub (1, 2, 3 …). Bei direkt verbundener Kamera 1. */
+    int channel() { return sp.getInt(KEY_CHANNEL, 1); }
 
     boolean isConfigured() {
         return !host().isEmpty() || !customUrl().isEmpty();
@@ -82,13 +87,18 @@ final class Prefs {
         return PATH_PREFIXES[((variant % n) + n) % n];
     }
 
-    /** Zum Beispiel rtsp://admin:passwort@192.168.178.50:554/Preview_01_main */
+    /**
+     * Zum Beispiel rtsp://admin:passwort@192.168.178.50:554/Preview_01_main.
+     * Bei einer Kamera am NVR: IP und Zugangsdaten des NVR, Kanal der Kamera (Preview_03_main).
+     */
     String rtspUrl(int variant) {
         String custom = customUrl();
         if (!custom.isEmpty()) {
             return custom;
         }
         String userInfo = Uri.encode(user()) + ":" + Uri.encode(password()) + "@";
-        return "rtsp://" + userInfo + host() + ":" + port() + "/" + prefix(variant) + stream();
+        String channelText = String.format(Locale.US, "%02d", channel());
+        return "rtsp://" + userInfo + host() + ":" + port() + "/" + prefix(variant)
+                + channelText + "_" + stream();
     }
 }

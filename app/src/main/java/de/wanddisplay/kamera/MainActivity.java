@@ -285,7 +285,7 @@ public class MainActivity extends Activity implements MotionPoller.Listener {
         blackOverlay.setVisibility(View.VISIBLE);
         setBrightness(WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_OFF);
         if (prefs.motionWake()) {
-            motionPoller.start(prefs.host(), prefs.user(), prefs.password());
+            motionPoller.start(prefs.host(), prefs.user(), prefs.password(), prefs.channel() - 1);
         }
     }
 

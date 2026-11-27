@@ -40,6 +40,8 @@ final class MotionPoller {
     private String host;
     private String user;
     private String password;
+    /** Kanal für die Kamera-Schnittstelle, zählt ab 0. */
+    private int channelIndex;
     /** false = zuerst HTTPS probieren, true = zuerst HTTP. */
     private boolean useHttp;
 
@@ -47,13 +49,14 @@ final class MotionPoller {
         this.listener = listener;
     }
 
-    void start(String host, String user, String password) {
+    void start(String host, String user, String password, int channelIndex) {
         if (running || host == null || host.isEmpty()) {
             return;
         }
         this.host = host;
         this.user = user;
         this.password = password;
+        this.channelIndex = Math.max(0, channelIndex);
         running = true;
         thread = new Thread(this::loop, "MotionPoller");
         thread.setDaemon(true);
@@ -96,7 +99,7 @@ final class MotionPoller {
 
     /** true = Bewegung, false = keine Bewegung, null = Fehler. */
     private Boolean queryMotion() throws Exception {
-        String path = "/cgi-bin/api.cgi?cmd=GetMdState&channel=0&user=" + Uri.encode(user)
+        String path = "/cgi-bin/api.cgi?cmd=GetMdState&channel=" + channelIndex + "&user=" + Uri.encode(user)
                 + "&password=" + Uri.encode(password);
         String body;
         try {

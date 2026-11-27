@@ -22,6 +22,7 @@ public class SettingsActivity extends Activity {
     private Prefs prefs;
 
     private EditText host;
+    private EditText channel;
     private EditText user;
     private EditText password;
     private EditText port;
@@ -44,6 +45,7 @@ public class SettingsActivity extends Activity {
         prefs = new Prefs(this);
 
         host = findViewById(R.id.edit_host);
+        channel = findViewById(R.id.edit_channel);
         user = findViewById(R.id.edit_user);
         password = findViewById(R.id.edit_password);
         port = findViewById(R.id.edit_port);
@@ -87,6 +89,7 @@ public class SettingsActivity extends Activity {
 
     private void load() {
         host.setText(prefs.host());
+        channel.setText(String.valueOf(prefs.channel()));
         user.setText(prefs.user());
         password.setText(prefs.password());
         port.setText(String.valueOf(prefs.port()));
@@ -161,11 +164,13 @@ public class SettingsActivity extends Activity {
             portValue = Math.max(1, Math.min(65_535, Integer.parseInt(hostValue.substring(colon + 1))));
             hostValue = hostValue.substring(0, colon);
         }
+        int channelValue = parseInt(channel, 1, 1, 128);
         String userValue = user.getText().toString().trim();
 
         boolean addressChanged = !hostValue.equals(prefs.host())
                 || !stream.equals(prefs.stream())
                 || portValue != prefs.port()
+                || channelValue != prefs.channel()
                 || !customValue.equals(prefs.customUrl());
 
         SharedPreferences.Editor editor = prefs.edit();
@@ -174,6 +179,7 @@ public class SettingsActivity extends Activity {
         editor.putString(Prefs.KEY_PASSWORD, password.getText().toString());
         editor.putString(Prefs.KEY_STREAM, stream);
         editor.putInt(Prefs.KEY_PORT, portValue);
+        editor.putInt(Prefs.KEY_CHANNEL, channelValue);
         editor.putString(Prefs.KEY_CUSTOM_URL, customValue);
         editor.putInt(Prefs.KEY_DIM_MINUTES, parseInt(dimMinutes, 2, 0, 1_440));
         editor.putBoolean(Prefs.KEY_MOTION_WAKE, motionSwitch.isChecked());

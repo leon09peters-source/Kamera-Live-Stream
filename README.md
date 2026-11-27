@@ -21,6 +21,8 @@ Eine kleine Android-App für ein Fire-Tablet an der Wand. Sie zeigt das Livebild
 3. **Empfehlung: eigener Benutzer fürs Tablet.** In der Reolink-App unter Benutzerverwaltung einen Benutzer mit einfachem Passwort ohne Sonderzeichen anlegen. Sonderzeichen machen bei RTSP manchmal Probleme.
 4. Nur für „Bei Bewegung aufhellen“: In den Server-Einstellungen **HTTPS** oder **HTTP** eingeschaltet lassen.
 
+**Kamera hängt an einem Reolink-NVR oder Home Hub?** Dann kommt das Bild über den NVR: RTSP **am NVR** einschalten und in Kamera Live die **IP-Adresse und Zugangsdaten des NVR** sowie den **Kanal** der Kamera (1, 2, 3 …) eintragen. Den Kanal sieht man am NVR-Bildschirm unter Einstellungen → Kanal; zeigt die App die falsche Kamera, einfach eine andere Nummer probieren.
+
 ## 2. App auf dem Fire-Tablet installieren
 
 1. Auf dem Tablet: Einstellungen → Sicherheit und Datenschutz → **Apps aus unbekannten Quellen** → für den **Silk-Browser** erlauben.
